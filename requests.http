@@ -1,0 +1,50 @@
+### Health
+GET http://127.0.0.1:8000/api/health
+
+### Login
+POST http://127.0.0.1:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### Public products
+GET http://127.0.0.1:8000/api/products?q=keyboard&in_stock=true
+
+### Protected users
+GET http://127.0.0.1:8000/api/users
+Authorization: Bearer offline-demo-token
+
+### Create product
+POST http://127.0.0.1:8000/api/products
+Authorization: Bearer offline-demo-token
+Content-Type: application/json
+
+{
+  "sku": "USB-C-HUB",
+  "name": "USB-C Hub",
+  "price": 59.99,
+  "stock": 25,
+  "tags": ["hardware", "accessory"]
+}
+
+### Create order
+POST http://127.0.0.1:8000/api/orders
+Authorization: Bearer offline-demo-token
+Content-Type: application/json
+
+{
+  "user_id": 2,
+  "items": [
+    { "product_id": 1, "quantity": 1 },
+    { "product_id": 2, "quantity": 2 }
+  ]
+}
+
+### Force an error
+GET http://127.0.0.1:8000/api/error?code=422&message=Validation%20failed
+
+### Delayed response
+GET http://127.0.0.1:8000/api/delay?ms=750
